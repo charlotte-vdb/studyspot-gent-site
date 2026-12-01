@@ -3,7 +3,7 @@ import { publicContent } from '../access'
 import { checkUniqueSlug } from '../lib/modelIntegrity'
 import { slug } from './fields'
 
-// A library in Ghent with one or more reading rooms.
+// A library in Ghent with one or more study rooms.
 export const Libraries: CollectionConfig = {
   slug: 'libraries',
   labels: { singular: 'Library', plural: 'Libraries' },

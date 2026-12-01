@@ -3,7 +3,7 @@ import { publicContent } from '../access'
 import { checkUniqueSlug } from '../lib/modelIntegrity'
 import { slug } from './fields'
 
-// Something a reading room can offer, such as a silent zone or power sockets.
+// Something a study room can offer, such as a silent zone or power sockets.
 export const Facilities: CollectionConfig = {
   slug: 'facilities',
   labels: { singular: 'Facility', plural: 'Facilities' },

@@ -1,4 +1,4 @@
-// One library, /libraries/<slug>: its address, its opening hours and its reading rooms.
+// One library, /libraries/<slug>: its address, its opening hours and its study rooms.
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -45,7 +45,7 @@ export default async function LibraryPage({ params }: Props) {
         )}
       </dl>
       <section aria-labelledby="rooms" className="grid gap-3 px-6 sm:px-10 lg:px-14">
-        <h2 id="rooms" className="text-2xl">{rooms.length === 0 ? 'No reading rooms yet' : 'Reading rooms in ' + library.name}</h2>
+        <h2 id="rooms" className="text-2xl">{rooms.length === 0 ? 'No study rooms yet' : 'Study rooms in ' + library.name}</h2>
         <ul className="grid gap-1">
           {rooms.map((room) => (
             <li key={room.id}>

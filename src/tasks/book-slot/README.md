@@ -1,6 +1,6 @@
 # Example task 2: book a clinic slot
 
-A user who wants their bicycle checked or repaired opens the **Reading rooms**, chooses a time slot
+A user who wants their bicycle checked or repaired opens the **Study rooms**, chooses a time slot
 that still has a place, gives a name and an e-mail address, and presses **Book this slot**. The
 booking is saved, and the confirmation page says so. A full slot cannot be booked.
 

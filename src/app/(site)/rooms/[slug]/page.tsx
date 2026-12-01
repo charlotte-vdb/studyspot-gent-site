@@ -93,7 +93,7 @@ export default async function ClinicPage({ params }: Props) {
 
   return (
     <article className="pb-6">
-      <ParentLink href="/rooms" label="Reading rooms" current={clinic.name} />
+      <ParentLink href="/rooms" label="Study rooms" current={clinic.name} />
       <PageTitle
         title={clinic.name}
         intro="Choose a time slot and reserve your seat here."

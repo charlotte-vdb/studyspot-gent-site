@@ -24,12 +24,12 @@ export default function ClinicError({ retry }: ErrorPageProps) {
     <div className="pb-6">
       <PageTitle
         title="This page could not be shown"
-        intro="Something went wrong while showing this page. Try again, or go back to all reading rooms."
+        intro="Something went wrong while showing this page. Try again, or go back to all study rooms."
         tone="yellow"
       />
       <div className="flex flex-wrap gap-3">
         <Button type="button" onClick={() => retry()}>Try again</Button>
-        <ButtonLink href="/rooms" variant="secondary">All reading rooms</ButtonLink>
+        <ButtonLink href="/rooms" variant="secondary">All study rooms</ButtonLink>
       </div>
     </div>
   )

@@ -1,4 +1,4 @@
-// One facility, /facilities/<slug>: the other side of the many-to-many. It lists every reading room
+// One facility, /facilities/<slug>: the other side of the many-to-many. It lists every study room
 // that has it, read through the join on facilities (src/collections/Facilities.ts).
 import type { Metadata } from 'next'
 import Link from 'next/link'
@@ -32,7 +32,7 @@ export default async function FacilityPage({ params }: Props) {
     <div className="grid gap-block pb-6">
       <PageTitle title={facility.name} intro={facility.description} />
       <section aria-labelledby="rooms" className="grid gap-3 px-6 sm:px-10 lg:px-14">
-        <h2 id="rooms" className="text-2xl">{rooms.length === 0 ? 'No reading room has this yet' : 'Reading rooms with ' + facility.name}</h2>
+        <h2 id="rooms" className="text-2xl">{rooms.length === 0 ? 'No study room has this yet' : 'Study rooms with ' + facility.name}</h2>
         <ul className="grid gap-1">
           {rooms.map((room) => (
             <li key={room.id}>
