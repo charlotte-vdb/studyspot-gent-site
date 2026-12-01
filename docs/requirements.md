@@ -1,48 +1,23 @@
 # Requirements
 
-What the site must do, written so that someone else can check it. Each requirement expresses a need of
-your users, and has a check that passes or fails on the live site. Add a row per requirement.
+Written by: Team 25 (Thibeau, Joachim, Léonie, Charlotte, Thomas, Rachelle)
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-In a team, write under the title who wrote this document, by first name or GitHub username.
-
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per requirement. Cover both of your user tasks first, then accessibility,
-privacy and speed. The five columns:
-- **Id:** R1, R2 and so on. A number is never used again.
-- **Requirement:** who can do what, under which condition. It names no product.
-- **Serves:** the task or the need behind it, in the words of the user or the organisation, with
-  the evidence it rests on, or how you will collect it.
-- **Check:** the page, the action and the exact result on the live site, so that another person can
-  run the check without asking you.
-- **Result:** "passed" with the date you checked it on the live site, or "not yet" with what is
-  missing, for example "not yet: not built".
-
-A requirement says what the site must do. Ask of each line: can the same outcome be reached in a
-different way? "A user can see which events are full" is a requirement, because a "Full" label and
-"0 seats left" both reach it. "A red Full label on the button" is one way of building it.
-
-**Example of one row:** R1. Requirement: a user can reserve one seat at an event that still has
-seats, with a name and an e-mail address, and sees a confirmation that says the reservation is
-saved. Serves: reserving a seat; the events coordinator needs to know before each event how many
-people are coming. Check: on `/events`, open "Meet the author" and reserve a seat with made-up
-details: the confirmation says the reservation is saved, and the reservation is listed in `/admin`.
-Result: not yet: the reservation is listed in `/admin`, but the confirmation does not say that it
-is saved.
-
-</td></tr></table>
+What the site must do, written so that someone else can check it. The primary task (reserve a seat) is R6 to R10; the second task (find a room) is R1 to R5; R11 to R13 serve both. Which task matters most is in `docs/brief.md`. The checks use our test data: five reading rooms in four made-up libraries (the Silent Room and the Group Corner at De Leeshoek, the Tower Room at Bib Blauwe Toren, the Garden Room at Studiehuis Muide, the Cellar at De Leeskelder), with the facilities silent zone, power sockets, Wi-Fi and evening opening. The evidence in the column Serves comes from five fellow students we ask before hand-in 2.
 
 | Id | Requirement | Serves | Check | Result |
 | --- | --- | --- | --- | --- |
-| R1 | TODO: who can do what, under which condition | TODO: the task or the need behind it | TODO: on the live site, what someone does, and what they must see | TODO: "passed" with the date you checked, or "not yet" with what is missing |
-| R2 | TODO: | TODO: | TODO: | TODO: |
+| R1 | Any user can see every reading room with its library, its number of seats, its facilities and its opening hours, without logging in | Find a room: students compare rooms before they choose one (to confirm with the five students) | On `/rooms`, without filters: five rooms are listed, each with its library, "… seats", its facilities and its opening hours | Not yet: not built |
+| R2 | A user can narrow the rooms to the ones that have a facility they need | Find a room: "I need a socket for my laptop", "I can only study in silence" (to confirm with the five students) | On `/rooms`, choose the facility **Power sockets**, then **Show rooms**: exactly three rooms are listed (the Silent Room, the Tower Room and the Cellar), and the heading says "3 rooms" | Not yet: not built |
+| R3 | A user can narrow the rooms to the ones in one library | Find a room: students want a place close to home or campus | On `/rooms`, choose the library **De Leeshoek**, then **Show rooms**: only the Silent Room and the Group Corner are listed | Not yet: not built |
+| R4 | A filtered list can be shared and reached again with Back | Find a room: a student sends a fitting room to a friend who studies along | Do R2, copy the address and open it in a private window: the same three rooms are listed and Power sockets is still chosen | Not yet: not built |
+| R5 | A user sees which facilities a room has, and which rooms have a facility | Find a room: compare rooms by what matters to the student | On `/rooms/silent-room`, the facility list links to **Silent zone**; that page lists the Silent Room and the Garden Room | Not yet: not built |
+| R6 | A user can reserve one seat in a room for a time slot that still has a free seat, without an account and without paying | Reserve a seat: "in the exam weeks I don't want to cycle to a full library"; the coordinator needs to know how busy each room is | On `/rooms/tower-room`, choose the first time slot with free seats, fill in a made-up name and an e-mail address ending in `.example`, then reserve: the confirmation page says the reservation is saved and shows the Tower Room, Bib Blauwe Toren, the time and the address | Not yet: not built |
+| R7 | A time slot never takes more reservations than the room has seats, and a user sees how many seats are left | Reserve a seat: a reservation in a full room is a wasted trip | On `/rooms/group-corner`, each time slot shows how many seats are left; the slot that our test data fills completely shows "Full" and cannot be chosen | Not yet: not built |
+| R8 | A user who forgets a field or mistypes their e-mail address sees what to fix, without losing what they typed | Reserve a seat: students reserve on a phone, between classes | On a room page, leave the name empty and type `name@example` as the e-mail address, then reserve: a message at the top says two fields need checking, both fields are marked, and the chosen time slot is still chosen | Not yet: not built |
+| R9 | The coordinator can see the reservations of a room per time slot | Reserve a seat: the coordinator decides whether to open an extra room | After R6, log in to `/admin`: the reservation is listed under the Tower Room with its time slot, the name and the e-mail address | Not yet: not built |
+| R10 | Both tasks work on a phone and with the keyboard alone | Both tasks: most students reserve on their phone (to confirm with the five students) | On `/rooms` and on a room page at 390 px wide: no sideways scrolling; with Tab alone you can filter, choose a time slot and reserve, and you always see where the focus is. An automated accessibility check finds no serious problems | Not yet: not built |
+| R11 | A user can read what the reservation form keeps about them, who sees it and for how long | Reserve a seat: students want to know what happens with their details before they type them in | On `/privacy`: it lists the fields the reservation form saves, who can see them (the coordinator) and how long they are kept | Not yet: not built |
+| R12 | A user can read where each library is and how to get there | Both tasks: a student must find the library on the day | On `/libraries/de-leeshoek`: the page shows the address, the opening hours and the rooms of that library, each linking to its room page | Not yet: not built |
+| R13 | The list of rooms opens quickly on a phone | Find a room: students check between classes, on mobile data | Open `/rooms` in a private window with the browser's network speed set to fast 4G: the list of rooms shows within 3 seconds | Not yet: not built |
+
+How we write a check: the page, the action and the exact result. A result is never just "done": it says "passed" with the date we checked on the live site, or "not yet" with what is missing.
