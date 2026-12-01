@@ -1,4 +1,4 @@
-// The repair clinic's list page, where the menu's "Reading rooms" link goes. It lists every clinic
+// The repair clinic's list page, where the menu's "Study rooms" link goes. It lists every clinic
 // with a link to its own page. Until an editor adds a clinic in /admin, it says so honestly and
 // explains what the clinic will be, instead of showing an empty page.
 import type { Metadata } from 'next'
@@ -17,8 +17,8 @@ export const dynamic = 'force-dynamic'
 const CLINIC_IMAGE = 'clinic-tools'
 
 export const metadata: Metadata = {
-  title: 'Reading rooms',
-  description: 'Reserve a study seat for a time slot in one of the reading rooms of StudyspotGent.',
+  title: 'Study rooms',
+  description: 'Reserve a study seat for a time slot in one of the study rooms of StudyspotGent.',
 }
 
 export default async function ClinicsPage() {
@@ -30,13 +30,13 @@ export default async function ClinicsPage() {
   return (
     <div className="pb-6">
       <PageTitle
-        title="Reading rooms"
-        intro="Choose a reading room and reserve a study seat for a time slot, so you know you have a place."
+        title="Study rooms"
+        intro="Choose a study room and reserve a study seat for a time slot, so you know you have a place."
         image={imageFrom(picture)}
       />
       {clinics.length === 0 ? (
         <Notice tone="warning" label="Not open yet" className="max-w-3xl">
-          <p className="font-heading text-xl font-extrabold">The reading rooms open soon</p>
+          <p className="font-heading text-xl font-extrabold">The study rooms open soon</p>
           <p>When they open, you can reserve a study seat on this page for a time slot.</p>
         </Notice>
       ) : (
