@@ -23,7 +23,8 @@ export const dynamic = 'force-dynamic'
 
 // The clinic's picture, from the media library (the seed uploads it). To use another one, upload it
 // in /admin and put its file name here.
-const CLINIC_IMAGE = 'clinic-tools'
+// No photo until we have one of a study room: the starter's bicycle-tools photo misled our test user.
+const CLINIC_IMAGE = 'studyspot-photo'
 
 type Props = { params: Promise<{ slug: string }> }
 
