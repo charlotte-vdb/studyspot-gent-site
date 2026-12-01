@@ -74,6 +74,8 @@ export interface Config {
     clinics: Clinic;
     timeSlots: TimeSlot;
     bookings: Booking;
+    facilities: Facility;
+    libraries: Library;
     throttle: Throttle;
     members: Member;
     'payload-kv': PayloadKv;
@@ -88,6 +90,12 @@ export interface Config {
     timeSlots: {
       bookings: 'bookings';
     };
+    facilities: {
+      rooms: 'clinics';
+    };
+    libraries: {
+      rooms: 'clinics';
+    };
   };
   collectionsSelect: {
     users: UsersSelect<false> | UsersSelect<true>;
@@ -96,6 +104,8 @@ export interface Config {
     clinics: ClinicsSelect<false> | ClinicsSelect<true>;
     timeSlots: TimeSlotsSelect<false> | TimeSlotsSelect<true>;
     bookings: BookingsSelect<false> | BookingsSelect<true>;
+    facilities: FacilitiesSelect<false> | FacilitiesSelect<true>;
+    libraries: LibrariesSelect<false> | LibrariesSelect<true>;
     throttle: ThrottleSelect<false> | ThrottleSelect<true>;
     members: MembersSelect<false> | MembersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
@@ -264,8 +274,56 @@ export interface Clinic {
    * If your course gave you a personal code for warm-up 4, put it in this summary.
    */
   summary: string;
+  /**
+   * When the room is open, for example: Mon-Fri 8:30-22:00.
+   */
+  openingHours?: string | null;
+  facilities?: (number | Facility)[] | null;
+  library?: (number | null) | Library;
   timeSlots?: {
     docs?: (number | TimeSlot)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities".
+ */
+export interface Facility {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  description?: string | null;
+  rooms?: {
+    docs?: (number | Clinic)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "libraries".
+ */
+export interface Library {
+  id: number;
+  name: string;
+  /**
+   * The last part of the web address, for example repair-a-puncture. Use lowercase letters, digits and hyphens.
+   */
+  slug: string;
+  address?: string | null;
+  openingHours?: string | null;
+  description?: string | null;
+  rooms?: {
+    docs?: (number | Clinic)[];
     hasNextPage?: boolean;
     totalDocs?: number;
   };
@@ -405,6 +463,14 @@ export interface PayloadLockedDocument {
         value: number | Booking;
       } | null)
     | ({
+        relationTo: 'facilities';
+        value: number | Facility;
+      } | null)
+    | ({
+        relationTo: 'libraries';
+        value: number | Library;
+      } | null)
+    | ({
         relationTo: 'throttle';
         value: number | Throttle;
       } | null)
@@ -531,6 +597,9 @@ export interface ClinicsSelect<T extends boolean = true> {
   startTime?: T;
   endTime?: T;
   summary?: T;
+  openingHours?: T;
+  facilities?: T;
+  library?: T;
   timeSlots?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -559,6 +628,32 @@ export interface BookingsSelect<T extends boolean = true> {
   note?: T;
   member?: T;
   requestId?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "facilities_select".
+ */
+export interface FacilitiesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  description?: T;
+  rooms?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "libraries_select".
+ */
+export interface LibrariesSelect<T extends boolean = true> {
+  name?: T;
+  slug?: T;
+  address?: T;
+  openingHours?: T;
+  description?: T;
+  rooms?: T;
   updatedAt?: T;
   createdAt?: T;
 }
