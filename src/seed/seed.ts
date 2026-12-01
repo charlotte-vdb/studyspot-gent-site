@@ -89,7 +89,7 @@ export const PAGES = [
     title: 'StudyspotGent',
     slug: 'home',
     // No word about the clinic's times here: it is not in the seed, and until you add it the home page
-    // says "The repair clinic opens soon".
+    // says "The reading rooms open soon".
     intro:
       'Find a quiet place to study in Ghent and reserve your seat before you leave home.',
     // No body: everything else on the home page comes from its own record: the clinic, and the pricing
