@@ -40,18 +40,18 @@
 
 @theme {
   /* Colour: the course palette */
-  --color-ink: #001c54;
-  --color-ink-soft: #46597a;
-  --color-canvas: #ffffff;
-  --color-line: #cdd5e4;
-  --color-link: #0d51d7;
-  --color-focus: #0d51d7;
-  --color-blue-tint: #eaf0fd;
+  --color-ink: #1b2620;
+  --color-ink-soft: #4a5950;
+  --color-canvas: #faf9f6;
+  --color-line: #d4dcd6;
+  --color-link: #1d5c45;
+  --color-focus: #1d5c45;
+  --color-blue-tint: #e6f0ec;
 
-  --color-mint: #33dfc8;
+  --color-mint: #528c74;
   --color-mint-tint: #b5ebe4;
   --color-mint-wash: #e4fbf8;
-  --color-purple: #705bfe;
+  --color-purple: #6b5b95;
   --color-purple-tint: #ccc2ff;
   --color-purple-wash: #f1eeff;
   --color-coral: #ff6868;
@@ -104,11 +104,11 @@
   --spacing-gutter: clamp(1rem, 4vw, 3rem);
 
   /* Shape */
-  --radius-control: 0.625rem;
-  --radius-frame: 0.875rem;
-  --radius-panel: 1.5rem;
+  --radius-control: 0.375rem;
+  --radius-frame: 0.5rem;
+  --radius-panel: 0.75rem;
   --frame-width: 2px;
-  --offset-size: 6px;
+  --offset-size: 4px;
 
   /* Focus */
   --focus-width: 3px;
