@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export default function SiteLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en" className={hanken.variable}>
-      <body className="flex min-h-screen flex-col">
+      <body className="flex min-h-screen flex-col antialiased">
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a
             stop for Tab, and it is not a control, so it shows no focus ring (not for a mouse click either). */}
