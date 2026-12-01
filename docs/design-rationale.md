@@ -1,153 +1,70 @@
-For teams; a learner working alone can delete this file.
-
 # Design rationale
 
-Why your site looks and behaves the way it does. It is read by whoever changes the design later, so
-they know what each choice protects.
+Written by: Team 25 (Charlotte; Léonie leads design and accessibility and takes this file further for the final hand-in)
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
+Why our site looks and behaves the way it does, so whoever changes the design later knows what each choice protects. This is the version of hand-in 2: the layout and colours are still close to the starter, and our own design follows in the final step.
 
 ## Sketches
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Show your first sketches of the main pages, at phone width and at laptop width, and
-say in a few lines what you changed between them. Photos of paper sketches are fine.
-
-Upload each picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Home page sketched at phone width](sketch-home-phone.jpg)`. Give the file
-a name without spaces, and write that name with the same capitals. Keep faces and names out of the
-photos.
-
-**Example:** In the first sketch the reservation form was on a page of its own. In the second it is
-on the event's page, under the seats left, so that the user sees both at once.
-
-</td></tr></table>
-
-- **Our sketches:** TODO: the lines that show your pictures, or links to them
-- **What we changed between them:** TODO:
+- **Our sketches:** none on paper yet. For hand-in 2 we built on the starter's layout; Léonie sketches the home page and a room page at phone and laptop width before the final hand-in, and they are added here.
+- **What we changed between them:** compared with the starter, a room's page now shows its campus, its opening hours and its facilities in "At a glance" and under the room's description, so a student sees where the room is and what it offers before choosing a time.
 
 ## Palette and type
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Define each colour once, as a custom property (a CSS variable) in
-`src/app/(site)/globals.css`, and write one row per colour. Then write one row per pair of text
-colour and background colour, with the contrast ratio you measured. Normal text needs at least 4.5:1,
-and large text at least 3:1. Add rows as you need them.
-
-**Example:** Text `#1d3557` on the page background `#f8f5ee`: 11.35:1, measured with WebAIM's
-Contrast Checker. We chose a warm background because the library's own posters use one.
-
-</td></tr></table>
-
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| `--color-ink` #001c54 | Text and the main buttons |
+| `--color-ink-soft` #46597a | Secondary text, such as "(optional)" and labels in "At a glance" |
+| `--color-canvas` #ffffff | Page background |
+| `--color-link` #0d51d7 | Links and the focus outline |
+| `--color-mint` #33dfc8 | Brand colour and success, such as the "Saved" label |
+| `--color-yellow-wash` #fff9df | Background of warnings, such as "The study rooms open soon" |
+| `--color-coral-wash` #fff0f0 | Background of error messages in the form |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
+| #001c54 (ink) | #ffffff (canvas) | 16.23:1 | The WCAG 2 relative-luminance formula, computed on 1 December 2026 |
+| #46597a (ink-soft) | #ffffff (canvas) | 7.07:1 | The same formula |
+| #0d51d7 (link) | #ffffff (canvas) | 6.61:1 | The same formula |
+| #001c54 (ink) | #fff9df (yellow-wash) | 15.35:1 | The same formula |
+| #001c54 (ink) | #fff0f0 (coral-wash) | 14.66:1 | The same formula |
+| #001c54 (ink) | #33dfc8 (mint) | 9.68:1 | The same formula |
 
-- **Our fonts and sizes:** TODO:
-- **Why these colours and fonts fit our users:** TODO:
+- **Our fonts and sizes:** Hanken Grotesk for headings and body text, as in the starter; body text at the browser's default size, headings larger and bold.
+- **Why these colours and fonts fit our users:** every text pair is above 4.5:1, so the site stays readable on a phone in a bright study hall. A plain sans-serif reads well on small screens, which most students use to reserve.
 
 ## Layout at phone and laptop width
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per main page: how it is laid out at each width. The starter's checks
-look at both widths.
-
-**Example:** On a phone, the events are one column of cards and the filters open from a button. On a
-laptop, the cards are three in a row and the filters stay visible on the left.
-
-</td></tr></table>
-
 | Page | On a phone (390 px wide) | On a laptop (1100 px wide) |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Study rooms (`/rooms`) | One column of room cards | The same column of cards, at most about 750 px wide, so lines stay short |
+| A study room (`/rooms/<slug>`) | "At a glance" comes first, then the description, the facilities and the reservation form | The description, facilities and form on the left; "At a glance" stays in a column on the right |
+| Home (`/`) | The tagline, the title and the study rooms block under each other | The same blocks, with more space around them |
 
 ## The principles we applied
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Name three to five design principles, each with the place on your site where it shows.
-Four principles to start from:
-- **Visibility of system status** (Nielsen's first heuristic): the site shows what is happening.
-- **Error prevention** (also one of Nielsen's ten heuristics): the design stops the most common
-  mistake before a user makes it.
-- **Fitts's Law:** a large target close to the finger or the pointer is easy to hit.
-- **Signifiers:** a button looks like a button, and colour is never the only signal.
-
-The course's module on user experience teaches more: visual perception, the other heuristics of
-Nielsen's ten, and UX patterns with their trade-offs.
-
-**Example:** Visibility of system status: each event says how many seats are left. It shows on the
-events list and on each event's page.
-
-</td></tr></table>
-
 | Principle | What we did | Where it shows on our site |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| Visibility of system status | Each time slot says how many places are left, and the button says "Saving your booking…" while the form is sent | A room's page and its reservation form |
+| Error prevention | A full time slot shows "Full" and cannot be chosen, and a time that has started is not offered | The time slots on a room's page, for example the full slot on Ufo |
+| Signifiers | Facilities and campuses are underlined links, and the main button is a dark filled block | A room's page |
+| Fitts's Law | Each time slot is a large row that can be tapped anywhere, not only on its small round button | The time slots on a room's page |
 
 ## Forms and feedback
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** For each form, write what the user sees in each of the seven states. Where a state
-cannot happen on a form, say so. Copy the two parts below for each further form. The states:
-- **Empty:** what is required and what is optional.
-- **Pending:** the request is on its way.
-- **Invalid:** an answer is missing or wrong.
-- **Full:** a rule refused the request, for example because the last seat was taken.
-- **Failed:** the request did not get through, or no answer came back.
-- **Repeated:** the same request was sent twice.
-- **Saved:** the confirmation, which says honestly what happened.
-
-**Example:** Full: the last seat was taken while the user was typing. The message says that the
-event is full, the event now shows "Full", and the name and e-mail address stay in the form.
-
-</td></tr></table>
-
-**Form:** TODO: the name of the form, and the page it is on
+**Form:** the reservation form, on each study room's page (`/rooms/<slug>`)
 
 | State | What the user sees |
 | --- | --- |
-| Empty | TODO: |
-| Pending | TODO: |
-| Invalid | TODO: |
-| Full | TODO: |
-| Failed | TODO: |
-| Repeated | TODO: |
-| Saved | TODO: |
+| Empty | The time slots, **Your name** (required), **Your e-mail address** (required) and **Note** (optional), and the notice that this is a practice project |
+| Pending | The button says "Saving your booking…" and cannot be pressed again |
+| Invalid | A message at the top, such as "Your booking was not saved. Check the 2 fields marked below.", with a message at each field, such as "Enter your name."; what was typed stays |
+| Full | A full slot shows "Full" and cannot be chosen; when every slot is full the page says "Every time slot is full." |
+| Failed | "Your booking was not saved because of a problem on our side. Please try again in a minute." |
+| Repeated | "This form already saved a booking. Reload the page to make another booking."; the same form never saves two bookings |
+| Saved | The confirmation page: "Booking saved" and "Your booking is saved.", with the room, the time and the place |
 
 ## What makes it our own
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Say what differs from the starter beyond its colours: layout, fonts, images, words.
-For a choice you kept from the starter, say why it fits your users.
-
-**Example:** Every event card starts with its date in large type, because users look for a day
-first. We kept the starter's form layout, because most of our users reserve on a phone.
-
-</td></tr></table>
-
-- **What differs from the starter:** TODO: layout, fonts, images, words
-- **What we kept from the starter, and why it fits our users:** TODO:
+- **What differs from the starter:** our own words everywhere (StudyspotGent, study rooms, seats), our own content model with campuses and facilities, and pages for each campus and facility.
+- **What we kept from the starter, and why it fits our users:** the colours, the font and the form layout, because they already pass the contrast checks and work well on a phone. Our own palette, fonts and images follow in the final step, led by Léonie.
