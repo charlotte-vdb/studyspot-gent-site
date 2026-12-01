@@ -38,6 +38,20 @@ export default async function ContactPage() {
           <dd className="min-w-0 [overflow-wrap:anywhere]">{facts.place}</dd>
         </dl>
       )}
+            {/* The map: OpenStreetMap's own embed, from openstreetmap.org (Share, then HTML). It shows the
+         centre of Ghent with the Boekentoren, Ufo and Tweekerken campuses. The link below opens the
+         same map for people who cannot use the frame. */}
+      <iframe
+        title="Map: the study rooms in the centre of Ghent"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=3.7140%2C51.0390%2C3.7340%2C51.0500&layer=mapnik&marker=51.0446%2C3.7265"
+        loading="lazy"
+        className="h-80 w-full max-w-(--container-reading) rounded-frame border border-line"
+      />
+      <p>
+        <a href="https://www.openstreetmap.org/?mlat=51.0446&mlon=3.7265#map=16/51.0446/3.7265">
+          Open the map on its own page
+        </a>
+      </p>
     </PlainPage>
   )
 }
