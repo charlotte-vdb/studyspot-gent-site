@@ -1,71 +1,99 @@
-// The home page. It shows what a user comes to do: book the repair clinic. Everything on it comes from
-// the records editors keep in /admin (the home page's title and intro, the clinic, and the pricing rule
-// in the Site facts global), never from a copy typed here, so a fact changed in /admin is right on
-// every page at once.
+// The study rooms, /rooms, with a filter in the address: /rooms?facility=power-sockets lists only the
+// rooms that have that facility. The filter is a plain form that sends with GET, so it works without
+// JavaScript, the Back button returns to it, and a filtered list can be bookmarked or shared.
+import type { Metadata } from 'next'
 import { getPayload } from 'payload'
 import { ButtonLink } from '@/components/site/ButtonLink'
-import { Hero } from '@/components/site/Hero'
+import { FramedCard } from '@/components/site/FramedCard'
 import { Notice } from '@/components/site/Notice'
-import { Badge } from '@/components/ui/badge'
-import { SITE_NAME } from '@/content/campus-cycle'
-import { formatWhen, imageFrom } from '@/lib/format'
+import { PageTitle } from '@/components/site/PageTitle'
+import { Button } from '@/components/ui/button'
+import { Label } from '@/components/ui/label'
+import { NativeSelect, NativeSelectOption } from '@/components/ui/native-select'
 import config from '@/payload.config'
 
-// Read the database on every visit, never once while the site is built: editors' changes then show
-// at once, and the build needs no database.
 export const dynamic = 'force-dynamic'
 
-// The home page's picture, from the media library. To use another one, upload it in /admin and put
-// its file name here.
-// No photo until we have one of a study room: the starter's bicycle-tools photo misled our test user.
-const HOME_IMAGE = 'studyspot-photo'
+export const metadata: Metadata = {
+  title: 'Study rooms',
+  description: 'The study rooms of StudyspotGent, with their campus, opening hours and facilities.',
+}
 
-export default async function HomePage() {
-  const payload = await getPayload({ config })
-  // One after the other, not all at once: simple to read, and quick enough for a page this small.
-  const home = (await payload.find({ collection: 'pages', where: { slug: { equals: 'home' } }, limit: 1 })).docs[0]
-  const picture = (await payload.find({ collection: 'media', where: { filename: { contains: HOME_IMAGE } }, limit: 1 })).docs[0]
-  // The newest clinic: the one a user can book now.
-  const clinic = (await payload.find({ collection: 'clinics', sort: '-createdAt', depth: 0, limit: 1 })).docs[0]
-  // The facts several pages share, such as the pricing rule (src/globals/SiteFacts.ts).
-  const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+// The address's ?facility=... (Next.js passes it; a test may call the page without it).
+type Props = { searchParams?: Promise<{ facility?: string }> }
 
-  return (
-    <div className="grid gap-section pt-6 sm:pt-10">
-      <Hero
-        title={home?.title ?? SITE_NAME}
-        text={home?.intro}
-        image={imageFrom(picture)}
-        actions={
-          <ButtonLink href={clinic ? `/rooms/${clinic.slug}` : '/rooms'} size="lg">
-            Study rooms
-          </ButtonLink>
-        }
-      />
+export default async function RoomsPage({ searchParams }: Props = {}) {
+  const { facility = '' } = (await searchParams) ?? {}
+  const payload = await getPayload({ config })
+  // The choices for the filter, and the one chosen (none when the address names no known facility).
+  const choices = (await payload.find({ collection: 'facilities', sort: 'name', depth: 0, limit: 100 })).docs
+  const chosen = choices.find((item) => item.slug === facility)
+  // depth 1: each room comes with its campus and its facilities, so the list can name them.
+  const rooms = (
+    await payload.find({
+      collection: 'clinics',
+      where: chosen ? { facilities: { in: [chosen.id] } } : {},
+      sort: 'name',
+      depth: 1,
+      limit: 100,
+    })
+  ).docs
 
-      <section aria-labelledby="clinic" className="grid gap-block">
-        <div className="framed grid content-start gap-4 p-6 offset-coral sm:p-8">
-          <Badge tone="coral">Study here</Badge>
-          <h2 id="clinic" className="text-2xl">Study rooms</h2>
-          {clinic ? (
-            <>
-              <p className="font-semibold">{clinic.name} · {formatWhen(clinic)}</p>
-              <p>{clinic.summary}</p>
-              <ButtonLink href={`/rooms/${clinic.slug}`} className="w-fit">Book a time slot</ButtonLink>
-            </>
-          ) : (
-            <>
-              <p className="font-semibold">The study rooms open soon</p>
-              <p>When they open, you can reserve a study seat here for a time slot.</p>
-            </>
-          )}
-        </div>
-        {facts.pricingRule && (
-          <Notice>
-            <p>{facts.pricingRule}</p>
-          </Notice>
-        )}
-      </section>
-    </div>
-  )
+  return (
+    <div className="grid gap-block pb-6">
+      <PageTitle title="Study rooms" intro="Find a study room with what you need, then reserve a seat on its page." />
+
+      <form method="get" className="flex flex-wrap items-end gap-3">
+        <div className="grid gap-2">
+          <Label htmlFor="facility">Facility</Label>
+          <NativeSelect id="facility" name="facility" defaultValue={chosen?.slug ?? ''}>
+            <NativeSelectOption value="">Any facility</NativeSelectOption>
+            {choices.map((item) => (
+              <NativeSelectOption key={item.id} value={item.slug}>
+                {item.name}
+              </NativeSelectOption>
+            ))}
+          </NativeSelect>
+        </div>
+        <Button type="submit">Show rooms</Button>
+      </form>
+
+      {/* role="status": a screen reader reads out how many rooms the filter left. */}
+      <p role="status" className="font-semibold">
+        {chosen ? `Study rooms with ${chosen.name}: ${rooms.length}` : `All study rooms: ${rooms.length}`}
+      </p>
+
+      {rooms.length === 0 && !chosen ? (
+        <Notice tone="warning" label="Not open yet" className="max-w-3xl">
+          <p className="font-heading text-xl font-extrabold">The study rooms open soon</p>
+          <p>When they open, you can reserve a study seat on this page for a time slot.</p>
+        </Notice>
+      ) : rooms.length === 0 ? (
+        <Notice tone="warning" label="No room" className="max-w-3xl">
+          <p>No study room matches this filter.</p>
+          <ButtonLink href="/rooms" variant="secondary" className="mt-2 w-fit">Show all study rooms</ButtonLink>
+        </Notice>
+      ) : (
+        <ul className="grid max-w-3xl gap-block">
+          {rooms.map((room) => {
+            const campus = typeof room.library === 'object' && room.library ? room.library.name : null
+            const facilities = (room.facilities ?? []).flatMap((f) => (typeof f === 'object' && f ? [f.name] : []))
+            return (
+              <li key={room.id} className="grid">
+                <FramedCard title={room.name} href={`/rooms/${room.slug}`} accent="coral" headingLevel="h2">
+                  <p className="font-semibold">
+                    {campus ? `${campus} · ` : ''}
+                    {room.openingHours}
+                  </p>
+                  {facilities.length > 0 && <p>Facilities: {facilities.join(', ')}</p>}
+                  <p>{room.summary}</p>
+                  <ButtonLink href={`/rooms/${room.slug}`} className="w-fit">Book a time slot</ButtonLink>
+                </FramedCard>
+              </li>
+            )
+          })}
+        </ul>
+      )}
+    </div>
+  )
 }
