@@ -1,153 +1,85 @@
-For teams; a learner working alone can delete this file.
-
 # Content and structure
 
-What content your site holds and how it is organised. It is read by everyone who adds a page or a
-field, so the site keeps one structure.
+Written by: Team 25 (Charlotte, with the content model and data role)
 
-**How to fill in this file**
-
-- Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
-- Delete a line or a table row that you do not use.
-- The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
-  them. In the editor, a box is every line from the one that starts with `<table` to the line
-  `</td></tr></table>`: to delete a box, delete all of those lines.
-
-Write under the title who wrote this document, by first name or GitHub username.
-
-The collection your transactional task saves into is also named in `src/course-check.config.ts`,
-with the text field that names a record: the course's checks read them there. Fill it in when your
-own task replaces the booking example.
+What content our site holds and how it is organised. Our transactional task saves into the starter's `bookings` collection, with the name in its `name` field, as `src/course-check.config.ts` says.
 
 ## Content inventory
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Write one row per piece of content the site needs, and add a row for each further
-piece. Start with the content each user task needs. The columns:
-- **Content:** the piece of content, with anything you do not know about it yet.
-- **User question:** what the user needs to decide or do.
-- **Source:** the evidence you can check the content against.
-- **Kept up to date by:** the role you propose for it.
-- **Pages:** the pages that show it.
-- **Status:** to write, written or checked.
-
-**Example:** Event dates, times and seats. User question: when is it, and is there room? Source: the
-library's events calendar. Kept up to date by: the events coordinator, in `/admin`. Pages: the events
-list and each event's page. Status: checked.
-
-</td></tr></table>
-
 | Content | User question | Source | Kept up to date by (a role) | Pages | Status |
 | --- | --- | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: to write, written or checked |
-| TODO: | TODO: | TODO: | TODO: | TODO: | TODO: |
+| Study rooms: name, campus, number of seats, opening hours, facilities, short description | Which room suits me, and where is it? | Our test data; the real addresses of the UGent buildings | Content model and data, in `/admin` | Study rooms list, each room's page, each campus page, each facility page | Checked |
+| Time slots with places left | When can I come, and is there still a seat? | Our test data, added in `/admin` for the coming weeks | Content model and data | Each room's page | Checked |
+| Campuses: name, address, opening hours, description | How do I get there? | The addresses on ugent.be | Content model and data | Each campus page, each room's page | Checked |
+| Facilities: silent zone, power sockets, Wi-Fi, evening opening | Does the room have what I need? | Our test data | Content model and data | Each facility page, each room's page | Checked |
+| The confirmation of a reservation | Is my seat saved? | The booking task of the starter | The transactional task | The confirmation page | Checked |
+| What the reservation form keeps, who sees it, how long | Can I trust the form with my details? | Our privacy decision in the brief | Research and testing | Privacy | Written |
+| Home, About and Contact texts | What is this site, and who runs it? | The brief | Design and accessibility | Home, About, Contact | Written |
 
 ## Content model
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** Draw the model before you build it. Then write here:
-- each collection with its fields. Your model has at least four collections of your own topic;
-  users, media and pages do not count;
-- each relation between two collections: one-to-many or many-to-many;
-- your one many-to-many relation, and the page that shows it from each side;
-- a picture of your drawing. A photo of a paper drawing is fine.
-
-Upload the picture to the `docs/` folder on GitHub (**Add file**, then **Upload files**), and show
-it with a line such as `![Our content model](content-model.jpg)`. Give the file a name without
-spaces, and write that name with the same capitals. Keep faces and names out of the photo.
-
-**Example:** Events: title, date, start time, seats, age group. Speakers: name, short biography.
-Rooms: name, floor. Reservations: name, e-mail address. Each event takes place in one room, and
-each reservation is for one event (both one-to-many). Events and speakers are many-to-many: each
-event's page lists its speakers, and each speaker's page lists their events.
-
-</td></tr></table>
-
 | Collection | Its fields |
 | --- | --- |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
-| TODO: | TODO: |
+| Study rooms (`clinics` in the code) | name, slug, day, start time, end time, summary, opening hours, facilities, campus (`library`), time slots (join) |
+| Time slots (`timeSlots`) | study room, starts at, places (seats in this slot), bookings (join, editors only) |
+| Bookings (`bookings`) | time slot, name, e-mail address, note |
+| Facilities (`facilities`) | name, slug, description, rooms (join) |
+| Campuses (`libraries` in the code) | name, slug, address, opening hours, description, rooms (join) |
 
 | Relation between | One-to-many or many-to-many |
 | --- | --- |
-| TODO: two collections | TODO: |
-| TODO: two collections | TODO: |
+| Campus and study rooms | One-to-many: a campus has several rooms, a room is on one campus |
+| Study room and time slots | One-to-many: a room has many time slots |
+| Time slot and bookings | One-to-many: a slot has as many bookings as it has places |
+| Study rooms and facilities | Many-to-many |
 
-- **Our many-to-many:** TODO: the two collections, and the page that shows it from each side
-- **Our drawing:** TODO: the line that shows the picture
+- **Our many-to-many:** study rooms and facilities. A room's page (`/rooms/<slug>`) lists its facilities as links; a facility's page (`/facilities/<slug>`) lists every room that has it. The link is stored once, on the room, and the facility reads it back with a join.
+- **Our drawing:** the diagram below, which GitHub draws from its text.
+
+```mermaid
+erDiagram
+  CAMPUS ||--o{ STUDY_ROOM : "has"
+  STUDY_ROOM }o--o{ FACILITY : "offers"
+  STUDY_ROOM ||--o{ TIME_SLOT : "has"
+  TIME_SLOT ||--o{ BOOKING : "holds"
+```
 
 ## Sitemap
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List your 6 to 9 pages in the first table, one row each. A page counts when a user can
-reach it from the home page through links. A page that shows one record, such as each event's own
-page, counts once. The three pages in the second table do not count towards the 6 to 9: give their
-addresses.
-
-**Example:** Events (`/events`): the list of coming events, with its filters. It leads to each
-event's page (`/events/<slug>`), which shows the seats left and the reservation form.
-
-</td></tr></table>
-
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| TODO: | TODO: | TODO: | TODO: |
-| TODO: | TODO: | TODO: | TODO: |
+| Home | `/` | Says what StudyspotGent is and leads to the study rooms | Study rooms, About, Contact |
+| Study rooms | `/rooms` | Lists every study room | Each room's page |
+| A study room | `/rooms/<slug>` | Shows the room, its campus, facilities and time slots, and the reservation form | Its campus page, its facility pages, the confirmation |
+| A facility | `/facilities/<slug>` | Lists the rooms with that facility | Each room's page |
+| A campus | `/libraries/<slug>` | Shows the address, the opening hours and the rooms of the campus | Each room's page |
+| About | `/about` | Who runs the site and how reserving works | Contact |
+| Contact | `/contact` | The e-mail address and the place | Home |
 
 | Page that does not count | Address |
 | --- | --- |
-| The confirmation page | TODO: |
-| The privacy page | TODO: |
-| The not-found page | TODO: what a user sees at an address that does not exist |
+| The confirmation page | `/rooms/<slug>/booked` |
+| The privacy page | `/privacy` |
+| The not-found page | Any address that does not exist, such as `/clinics`: it says the page was not found and links back to the home page |
 
 ## Navigation labels
 
-<table width="100%"><tr></tr><tr><td>
-
-**Guidance.** List the words in your main menu, in the order they appear. Choose the words your
-users use, and give your reason where a choice was not obvious.
-
-**Example:** "Home", "What's on", "Speakers", "Visit us", "About". We chose "What's on" over
-"Events" because users ask the library's desk "what's on this week?".
-
-</td></tr></table>
-
-- **The words in our main menu:** TODO: in the order they appear
-- **Why users will understand these words:** TODO:
+- **The words in our main menu:** Home, Study rooms, About, Contact
+- **Why users will understand these words:** students say they look for "a place to study" or "a study room", not a "reading room" or a "clinic", so the menu uses "Study rooms".
 
 ## Each user task, step by step
 
-<table width="100%"><tr></tr><tr><td>
+**Task 1:** reserve a seat in a study room for one time slot
 
-**Guidance.** Write a numbered list per task, and add a line for each step. Each step names the
-page, what the user does and what they see next. The last step is the outcome of the task. Use the
-words your buttons and links show: someone who has never seen your site must be able to follow the
-steps on the live site without asking you.
+1. On the home page (`/`), the user chooses **Study rooms** in the menu.
+2. The study rooms list (`/rooms`) shows the five rooms. The user opens **Tweekerken**.
+3. The room's page shows the campus, the opening hours, the facilities and, under **Book a time slot**, the coming time slots, each with "… places left".
+4. The user chooses a time slot, fills in **Your name** and **Your e-mail address** (made-up details, ending in .example), and chooses **Book this slot**.
+5. The confirmation page says "Your booking is saved." and shows the room, the time and the place.
 
-**Example:** Task 1: reserve a seat.
-1. On the home page, the user chooses "What's on" in the menu.
-2. The events list shows the coming events. The user opens "Meet the author".
-3. The event's page shows "12 seats left" and the reservation form.
-4. The user fills in a name and an e-mail address, and chooses **Reserve my seat**.
-5. The confirmation says: "Your seat is reserved. This is a practice project: use made-up details."
+**Task 2:** find the study rooms that have what you need
 
-</td></tr></table>
-
-**Task 1:** TODO: the name of your primary task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
-
-**Task 2:** TODO: the name of your second task
-
-1. TODO: the page, what the user does, and what they see next
-2. TODO: the next step
-3. TODO: the last step, which is the outcome of the task
+1. On the home page (`/`), the user chooses **Study rooms** in the menu.
+2. The study rooms list (`/rooms`) shows the five rooms. The user opens a room, such as **Boekentoren**.
+3. Under **Facilities**, the user chooses **Silent zone**.
+4. The facility's page (`/facilities/silent-zone`) lists every study room with a silent zone: Boekentoren and Sterre. In the final step, a filter on `/rooms` takes the user there in one step.
