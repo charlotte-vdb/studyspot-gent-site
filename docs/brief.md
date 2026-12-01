@@ -9,7 +9,7 @@ The short description of our site: who it is for and what it does.
 - **The promise:** StudyspotGent helps students in Ghent to reserve a quiet study place in a library near them, so that the libraries know before each time slot how many seats are taken and can spread students over their reading rooms.
 - **Who runs it:** StudyspotGent, a made-up joint service of four libraries in Ghent. One coordinator keeps the reading rooms and their time slots up to date.
 - **What it offers:** free study seats in the reading rooms of four libraries (De Leeshoek near the Korenmarkt, Bib Blauwe Toren in Sint-Pieters, Studiehuis Muide and De Leeskelder in Gentbrugge), reserved per time slot of a few hours.
-- **Real or made up:** made up. The four libraries, their rooms and all reservations are test data. They are inspired by Ghent's real libraries, but use no real names, because no real library has agreed to the project.
+- **Real or made up:** made up. The four libraries and all reservations are test data. The reading rooms are named after Ghent University buildings (Boekentoren, Ufo, Tweekerken, Sterre, Rozier) so that students recognise them, but StudyspotGent is not a service of Ghent University, and no real library or university runs or endorses this site.
 
 ## Its users
 
