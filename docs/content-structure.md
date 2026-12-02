@@ -48,13 +48,14 @@ erDiagram
 
 | Page | Address | Its job | Leads to |
 | --- | --- | --- | --- |
-| Home | `/` | Says what StudyspotGent is and leads to the study rooms | Study rooms, About, Contact |
-| Study rooms | `/rooms` | Lists every study room | Each room's page |
-| A study room | `/rooms/<slug>` | Shows the room, its campus, facilities and time slots, and the reservation form | Its campus page, its facility pages, the confirmation |
+| Home | `/` | Says what StudyspotGent is and leads to the study rooms | Study rooms, Opening hours, About, Contact |
+| Study rooms | `/rooms` | Lists every study room with its campus, opening hours and facilities; a filter shows only the rooms with one facility, such as `/rooms?facility=silent-zone` | Each room's page |
+| A study room | `/rooms/<slug>` | Shows the room, its campus and the campus address, its facilities and time slots, and the reservation form | Its campus page, its facility pages, the confirmation |
+| Opening hours | `/opening-hours` | Lists when each study room is open, campus by campus | Each room's page |
 | A facility | `/facilities/<slug>` | Lists the rooms with that facility | Each room's page |
 | A campus | `/libraries/<slug>` | Shows the address, the opening hours and the rooms of the campus | Each room's page |
 | About | `/about` | Who runs the site and how reserving works | Contact |
-| Contact | `/contact` | The e-mail address and the place | Home |
+| Contact | `/contact` | The e-mail address, the place and a map of the centre of Ghent | Home |
 
 | Page that does not count | Address |
 | --- | --- |
@@ -64,8 +65,8 @@ erDiagram
 
 ## Navigation labels
 
-- **The words in our main menu:** Home, Study rooms, About, Contact
-- **Why users will understand these words:** students say they look for "a place to study" or "a study room", not a "reading room" or a "clinic", so the menu uses "Study rooms".
+- **The words in our main menu:** Home, Study rooms, Opening hours, About, Contact
+- **Why users will understand these words:** students say they look for "a place to study" or "a study room", not a "reading room" or a "clinic", so the menu uses "Study rooms". "Opening hours" is the plain phrase students use when they ask when a room is open.
 
 ## Each user task, step by step
 
@@ -75,11 +76,13 @@ erDiagram
 2. The study rooms list (`/rooms`) shows the five rooms. The user opens **Tweekerken**.
 3. The room's page shows the campus, the opening hours, the facilities and, under **Book a time slot**, the coming time slots, each with "… places left".
 4. The user chooses a time slot, fills in **Your name** and **Your e-mail address** (made-up details, ending in .example), and chooses **Book this slot**.
-5. The confirmation page says "Your booking is saved." and shows the room, the time and the place.
+5. The confirmation page says "Your booking is saved." and shows the study room, the time and the campus address.
 
 **Task 2:** find the study rooms that have what you need
 
 1. On the home page (`/`), the user chooses **Study rooms** in the menu.
-2. The study rooms list (`/rooms`) shows the five rooms. The user opens a room, such as **Boekentoren**.
-3. Under **Facilities**, the user chooses **Silent zone**.
-4. The facility's page (`/facilities/silent-zone`) lists every study room with a silent zone: Boekentoren and Sterre. In the final step, a filter on `/rooms` takes the user there in one step.
+2. The study rooms list (`/rooms`) shows all five rooms, each with its campus, opening hours and facilities.
+3. Under **Facility**, the user chooses **Silent zone** and **Show rooms**.
+4. The address becomes `/rooms?facility=silent-zone` and the list says "Study rooms with Silent zone: 2": Boekentoren and Sterre. The user opens one and books it as in task 1.
+
+Another way to the same rooms: on a room's page, under **Facilities**, the user chooses **Silent zone**; the facility's page (`/facilities/silent-zone`) lists the same two rooms.
