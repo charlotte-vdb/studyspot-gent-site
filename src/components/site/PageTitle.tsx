@@ -9,7 +9,8 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { cn } from '@/lib/utils'
 
-const TONES = { mint: 'bg-mint-wash', blue: 'bg-blue-tint', purple: 'bg-purple-wash', yellow: 'bg-yellow-wash' }
+// brick: our signature colour, light enough for ink text (9.66:1); the default for every page title.
+const TONES = { brick: 'bg-coral-tint', mint: 'bg-mint-wash', blue: 'bg-blue-tint', purple: 'bg-purple-wash', yellow: 'bg-yellow-wash' }
 
 type PageTitleProps = {
   title: string
@@ -24,7 +25,7 @@ type PageTitleProps = {
   className?: string
 }
 
-export function PageTitle({ title, intro, tone = 'mint', image, imageAccent = 'coral', children, className }: PageTitleProps) {
+export function PageTitle({ title, intro, tone = 'brick', image, imageAccent = 'coral', children, className }: PageTitleProps) {
   return (
     <header
       className={cn(
