@@ -32,7 +32,7 @@ type Props = {
 export default async function BookedPage({ params, searchParams }: Props) {
   const payload = await getPayload({ config })
   const { slug } = await params
-  const clinic = (await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 0, limit: 1, joins: false })).docs[0]
+  const clinic = (await payload.find({ collection: 'clinics', where: { slug: { equals: slug } }, depth: 1, limit: 1, joins: false })).docs[0]
   if (!clinic) notFound()
 
   // The booking named in the link, if its signature is right. Bookings are private, so this server
@@ -59,8 +59,13 @@ export default async function BookedPage({ params, searchParams }: Props) {
     )
   }
 
-  // The place, from the Site facts global (src/globals/SiteFacts.ts), so the user knows where to go.
+  // The place: the address of the room's own campus, so the user knows where to go. Only a room
+  // without a campus falls back to the site's general place, from the Site facts global.
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+  const place =
+    typeof clinic.library === 'object' && clinic.library?.address
+      ? `${clinic.library.name}, ${clinic.library.address}`
+      : facts.place
 
   // The optional members' area (src/lib/membersArea.ts): say that this booking is in the account, but
   // only to the member it belongs to. While the area is off this asks for nothing at all, and the page
@@ -95,10 +100,10 @@ export default async function BookedPage({ params, searchParams }: Props) {
             <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{clinic.name}</dd>
             <dt className="text-ink-soft">Time</dt>
             <dd className="font-semibold">{formatSlotTime(slot.startsAt)}</dd>
-            {facts.place && (
+            {place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
-                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{facts.place}</dd>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{place}</dd>
               </>
             )}
           </dl>
