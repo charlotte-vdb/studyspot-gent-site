@@ -30,7 +30,7 @@ export default function SiteLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={hanken.variable}>
       <body className="flex min-h-screen flex-col antialiased">
         <div className="border-b-2 border-ink bg-ink px-4 py-2 text-center text-sm font-semibold text-canvas">
-          Gratis een rustige studieplek reserveren in Gent — kies hieronder je bibliotheek
+          Gra Reserving a study seat is free. Bring your student card.
         </div>
         <Header />
         {/* tabIndex -1: the skip link can move the keyboard's focus here in every browser. It is not a
