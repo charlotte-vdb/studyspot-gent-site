@@ -6,8 +6,7 @@ question: can I change this, and what happens if I do?
 **How to fill in this file**
 
 - Write your own text in the lines and tables under each grey box.
-- Replace every TODO, and the hint after it, with your own text. A section that still holds a TODO
-  counts as not filled in.
+- Replace every placeholder and its hint with your own text. Complete every section.
 - Delete a line or a table row that you do not use.
 - The grey boxes are guidance. The course's checks do not read them, so you may keep them or delete
   them. In the editor, a box is every line from the one that starts with `<table` to the line
@@ -25,9 +24,9 @@ a seat need to find the building (requirement R4).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
-
+- **The question:** Which map should we embed on the Contact page?
+- **The need or requirement behind it:** Students need to see where StudyspotGent is and be able to open the map on a separate page.
+  
 ## Options considered
 
 <table width="100%"><tr></tr><tr><td>
@@ -52,8 +51,9 @@ no data to anyone, but a user must look up the way in another app.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No integration | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No integration | Show the address as text on the Contact page. | Visitors have to look up the location in another app. |
+| OpenStreetMap embed | Show an interactive map on the Contact page, with a link to open it separately. | OpenStreetMap receives the visitor’s IP address when the map loads. The map has no separate marker for each campus. |
+| Google Maps embed | Show an interactive Google Maps map on the Contact page. | The visitor’s browser connects to Google when the map loads. |
 
 ## The decision
 
@@ -70,10 +70,10 @@ laptop: the map shows the marker on the library.
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** We chose the OpenStreetMap embed for the Contact page.
+- **What we installed, and where its settings are:** We added an OpenStreetMap embed to `/contact`. The map settings are in the embed URL on that page. No account or API key is needed.
+- **How we checked that it does what we expected:** On 2 December 2026, I opened `/contact` on the live site and confirmed that the map loaded. I clicked “Open the map on its own page” and confirmed that the map opened on a separate page.
+- **Who took part in the decision:** Joachim.
 
 ## Why
 
@@ -88,8 +88,8 @@ us how many users would look at a map.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** The OpenStreetMap embed is free to use and requires no account or API key. It also avoids sending map requests to Google. On the live Contact page, I verified that both the embedded map and the link to open it separately worked.
+- **What this evidence cannot tell us:** This check did not test whether students can use the map to find their way to each campus.
 
 ## Consequences
 
@@ -103,12 +103,12 @@ privacy page says so. When the service is down, the page still shows the address
 
 </td></tr></table>
 
-- **The accounts it needs, and its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO:
-- **How we could leave the service later:** TODO:
-- **The personal data that leaves our site, and whether it needs a cookie banner:** TODO:
-- **What happens to our site when the service is down:** TODO:
+- **The accounts it needs, and its cost in money and in time:** The embed is free and requires no account or API key. Updating the map location takes time if the location changes.
+- **Who maintains it:** The StudyspotGent team maintains the embed and link. The OpenStreetMap Foundation operates the map service.
+- **What we give up:** The embedded map has no separate marker for each campus.
+- **How we could leave the service later:** Remove the embed and its link from the Contact page and show the address as text.
+- **The personal data that leaves our site, and whether it needs a cookie banner:** OpenStreetMap receives the visitor’s IP address when the map loads. The live check covered the map and its link. Whether the embed uses any cookies or trackers that require consent has yet to be verified.
+- **What happens to our site when the service is down:** The Contact page can still load, but the embedded map and the link to the standalone map may be unavailable.
 
 ## Facts read on
 
@@ -123,7 +123,9 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| OpenStreetMap Wiki — Embeddable HTML | https://wiki.openstreetmap.org/wiki/Export#Embeddable_HTML | 2 December 2026 |
+| OpenStreetMap Foundation — Privacy Policy | https://osmfoundation.org/wiki/Privacy_Policy | 2 December 2026 |
+| Belgian Data Protection Authority — Cookies and other trackers | https://www.dataprotectionauthority.be/professioneel/thema-s/internet/cookies | 2 December 2026 |
 
 ## Review when
 
@@ -136,4 +138,4 @@ enough.
 
 </td></tr></table>
 
-TODO: when to review it.
+Review this decision if the map or its link stops working, if the provider changes its privacy practices, or if we need a separate marker for each campus.
