@@ -26,8 +26,8 @@ many people who open an event's page go on to reserve a seat (requirement R1).
 
 </td></tr></table>
 
-- **The question:** TODO: one sentence
-- **The need or requirement behind it:** TODO:
+- **The question:** Do we measure how the site is used, and with which tool?
+- **The need or requirement behind it:** The coordinator wants to know how busy each room is, and we want to see how many students who open a room page go on to the confirmation page after a booking (the reservation task, R6).
 
 ## Options considered
 
@@ -45,8 +45,9 @@ opens an event's page.
 
 | Option | What it would give | What it would cost |
 | --- | --- | --- |
-| No analytics | TODO: | TODO: |
-| TODO: | TODO: | TODO: |
+| No analytics | Nothing to set up, and no data about visitors is collected. | We cannot see whether anyone opens a room page or reaches the confirmation page. |
+| Vercel Web Analytics | Visits per page, referrers, countries and devices, in the Vercel project we already use. | Two switches; free on the Hobby plan up to 50,000 events a month. It counts visits per page only, not what someone does on a page. |
+| Google Analytics | Much more detail: what visitors click, how long they stay, where they leave. | A separate Google account, and it uses cookies, so the site would need a cookie banner. |
 
 ## The decision
 
@@ -63,10 +64,10 @@ the browser's Network tab open, and saw the request named `view` that records a 
 
 </td></tr></table>
 
-- **We chose:** TODO:
-- **What we installed, and where its settings are:** TODO:
-- **How we checked that it does what we expected:** TODO:
-- **Who took part in the decision:** TODO:
+- **We chose:** Vercel Web Analytics.
+- **What we installed, and where its settings are:** Switch 1 is `NEXT_PUBLIC_ANALYTICS=vercel` in the file `.env.production` (pull request #9). Switch 2 is **Enable** on the Analytics tab of the project studyspot-gent-site in Vercel, on Charlotte's account (charlotte-vdb).
+- **How we checked that it does what we expected:** On 2 December 2026 I made bookings for Tweekerken on the live site in Safari without an ad blocker. In Vercel Analytics (last 24 hours), the room page `/rooms/tweekerken` and the confirmation page `/rooms/tweekerken/booked` both appeared, with 2 page views on the confirmation page, one for each booking.
+- **Who took part in the decision:** The whole team: Charlotte (Content model and data, owner of the Vercel account), Rachelle (Releases and repository), Thibeau (The informational task), Thomas (The transactional task), Léonie (Design and accessibility) and Joachim (Research and testing).
 
 ## Why
 
@@ -81,8 +82,8 @@ will answer our question.
 
 </td></tr></table>
 
-- **Why we chose it:** TODO: each reason with what you checked
-- **What this evidence cannot tell us:** TODO:
+- **Why we chose it:** It was already in the starter and needs only two switches, because the site already runs on Vercel. Vercel's pricing page says the Hobby plan includes 50,000 events a month for free. Vercel's privacy page says it uses no cookies, so we need no cookie banner.
+- **What this evidence cannot tell us:** Whether visits per page are enough to know how busy each room is, because a visit to a room page is not the same as a saved booking.
 
 ## Consequences
 
@@ -96,11 +97,11 @@ leave the tool, we remove the setting and switch Analytics off in Vercel.
 
 </td></tr></table>
 
-- **Its cost in money and in time:** TODO:
-- **Who maintains it:** TODO:
-- **What we give up:** TODO: what you cannot learn, and what the free plan leaves out
-- **How we could leave the tool later:** TODO:
-- **The data it collects about our users, and whether it needs a cookie banner:** TODO:
+- **Its cost in money and in time:** Free on the Hobby plan up to 50,000 events a month; if we go over that, Vercel pauses the counting instead of charging us. Turning it on took a few minutes.
+- **Who maintains it:** Charlotte, because the Vercel account is hers.
+- **What we give up:** We only see visits per page, not what someone does on a page, and visitors with an ad blocker are not counted. The Hobby plan keeps only one month of data.
+- **How we could leave the tool later:** Remove `NEXT_PUBLIC_ANALYTICS` from `.env.production` through a pull request, and switch Analytics off on the project's Analytics tab in Vercel.
+- **The data it collects about our users, and whether it needs a cookie banner:** Which pages are visited, the referrer, the country, the device and the browser. It uses no cookies and does not store who someone is, so no cookie banner is needed.
 
 ## Facts read on
 
@@ -115,7 +116,8 @@ limits change, so the date tells the next reader how old the facts are. Add a ro
 
 | Page | Its link | Read on |
 | --- | --- | --- |
-| TODO: | TODO: | TODO: date |
+| Vercel: Pricing for Web Analytics | https://vercel.com/docs/analytics/limits-and-pricing | 2 December 2026 |
+| Vercel: Web Analytics, Privacy and Compliance | https://vercel.com/docs/analytics/privacy-policy | 2 December 2026 |
 
 ## Review when
 
@@ -129,4 +131,4 @@ because the free plan cannot answer that.
 
 </td></tr></table>
 
-TODO: when to review it.
+We review it when the coordinator asks how many saved bookings each room gets, because visits per page cannot answer that.
