@@ -21,8 +21,8 @@ The short description of our site: who it is for and what it does.
 
 | Comparable site (its address) | Date we looked | One thing we learned from it |
 | --- | --- | --- |
-| De Krook, Ghent's main library (https://dekrook.be) | Planned before hand-in 2 | We will note how it shows its study places and opening hours |
-| UGent library (https://lib.ugent.be) | Planned before hand-in 2 | We will note how students find and reserve a study place there |
+| De Krook, Ghent's main library (https://dekrook.be) | 2 December 2026 | De Krook does well at saying that studying there is free, and it books places through Bookaplace, where you pick a date and time and can filter on things like a power socket or a silent place. It does less well at showing opening hours: dekrook.be does not list them, you have to go to the city library site, and Bookaplace asks you to make an account first. We took over filtering on facilities such as Power sockets and Silent zone, and on our site every room shows its opening hours without an account. |
+| UGent library (https://lib.ugent.be) | 2 December 2026 | UGent does well at listing study places per campus, for example Rozier and the Boekentoren on Campus Boekentoren. It does less well at bringing them together: lib.ugent.be opens the book catalogue, and the study places are on separate UGent pages. We took over showing the campus of each room, but put all rooms on one page, /rooms. |
 
 | What we do not know yet | How and when we will find out |
 | --- | --- |
