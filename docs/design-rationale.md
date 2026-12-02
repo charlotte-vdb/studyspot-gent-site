@@ -24,6 +24,7 @@ Our own palette, chosen on 2 December 2026 to replace the starter's: dark ink on
 | `--color-yellow` #e8a92b | Warnings |
 | `--color-yellow-wash` #fdf6e3 | Background of warnings, such as "The study rooms open soon" |
 | `--color-coral-wash` #fcefe9 | Background of error messages in the form |
+| `--color-coral-tint` #f2c2b0 (light brick) | Background of the title box at the top of every page, such as a room's name |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
@@ -35,6 +36,7 @@ Our own palette, chosen on 2 December 2026 to replace the starter's: dark ink on
 | #1f2433 (ink) | #7fbf97 (mint) | 7.22:1 | The same formula |
 | #1f2433 (ink) | #e07a55 (brick) | 5.22:1 | The same formula |
 | #1f2433 (ink) | #e8a92b (yellow) | 7.47:1 | The same formula |
+| #1f2433 (ink) | #f2c2b0 (light brick) | 9.66:1 | The same formula |
 
 The focus ring (#1f4e79) has 8.11:1 against the page, well above the 3:1 that a non-text mark needs. The bright accents are never the colour of running text: text on them stays ink. A state is never shown by colour alone; there is always a word too ("Error", "Saved").
 
