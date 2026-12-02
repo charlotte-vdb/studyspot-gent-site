@@ -2,7 +2,7 @@
 
 Written by: Team 25 (Charlotte; Léonie leads design and accessibility and takes this file further for the final hand-in)
 
-Why our site looks and behaves the way it does, so whoever changes the design later knows what each choice protects. This is the version of hand-in 2: the layout and colours are still close to the starter, and our own design follows in the final step.
+Why our site looks and behaves the way it does, so whoever changes the design later knows what each choice protects. This is the version of the final hand-in, with our own palette and heading font.
 
 ## Sketches
 
@@ -11,27 +11,35 @@ Why our site looks and behaves the way it does, so whoever changes the design la
 
 ## Palette and type
 
+Our own palette, chosen on 2 December 2026 to replace the starter's: dark ink on warm paper, like a page in a library book, a deep blue for links, and the brick red of Ghent's old buildings as our signature colour. The values are in `src/app/(site)/globals.css`.
+
 | Colour (its name and value) | What it is used for |
 | --- | --- |
-| `--color-ink` #001c54 | Text and the main buttons |
-| `--color-ink-soft` #46597a | Secondary text, such as "(optional)" and labels in "At a glance" |
-| `--color-canvas` #ffffff | Page background |
-| `--color-link` #0d51d7 | Links and the focus outline |
-| `--color-mint` #33dfc8 | Brand colour and success, such as the "Saved" label |
-| `--color-yellow-wash` #fff9df | Background of warnings, such as "The study rooms open soon" |
-| `--color-coral-wash` #fff0f0 | Background of error messages in the form |
+| `--color-ink` #1f2433 | Text, frames and the main buttons |
+| `--color-ink-soft` #4b5163 | Secondary text, such as "(optional)" and labels in "At a glance" |
+| `--color-canvas` #fbf7f0 | Page background, a warm paper white |
+| `--color-link` #1f4e79 | Links and the keyboard focus ring |
+| `--color-coral` #e07a55 (brick) | Our signature colour (`--color-brand`): the solid offset behind framed items and the marker on the page you are on; also the mark of an error |
+| `--color-mint` #7fbf97 | Success, such as the "Saved" label |
+| `--color-yellow` #e8a92b | Warnings |
+| `--color-yellow-wash` #fdf6e3 | Background of warnings, such as "The study rooms open soon" |
+| `--color-coral-wash` #fcefe9 | Background of error messages in the form |
 
 | Text colour | Background colour | Contrast ratio | Measured with |
 | --- | --- | --- | --- |
-| #001c54 (ink) | #ffffff (canvas) | 16.23:1 | The WCAG 2 relative-luminance formula, computed on 1 December 2026 |
-| #46597a (ink-soft) | #ffffff (canvas) | 7.07:1 | The same formula |
-| #0d51d7 (link) | #ffffff (canvas) | 6.61:1 | The same formula |
-| #001c54 (ink) | #fff9df (yellow-wash) | 15.35:1 | The same formula |
-| #001c54 (ink) | #fff0f0 (coral-wash) | 14.66:1 | The same formula |
-| #001c54 (ink) | #33dfc8 (mint) | 9.68:1 | The same formula |
+| #1f2433 (ink) | #fbf7f0 (canvas) | 14.48:1 | The WCAG 2 relative-luminance formula, computed on 2 December 2026 |
+| #4b5163 (ink-soft) | #fbf7f0 (canvas) | 7.40:1 | The same formula |
+| #1f4e79 (link) | #fbf7f0 (canvas) | 8.11:1 | The same formula |
+| #1f2433 (ink) | #fdf6e3 (yellow-wash) | 14.33:1 | The same formula |
+| #1f2433 (ink) | #fcefe9 (coral-wash) | 13.74:1 | The same formula |
+| #1f2433 (ink) | #7fbf97 (mint) | 7.22:1 | The same formula |
+| #1f2433 (ink) | #e07a55 (brick) | 5.22:1 | The same formula |
+| #1f2433 (ink) | #e8a92b (yellow) | 7.47:1 | The same formula |
 
-- **Our fonts and sizes:** Hanken Grotesk for headings and body text, as in the starter; body text at the browser's default size, headings larger and bold.
-- **Why these colours and fonts fit our users:** every text pair is above 4.5:1, so the site stays readable on a phone in a bright study hall. A plain sans-serif reads well on small screens, which most students use to reserve.
+The focus ring (#1f4e79) has 8.11:1 against the page, well above the 3:1 that a non-text mark needs. The bright accents are never the colour of running text: text on them stays ink. A state is never shown by colour alone; there is always a word too ("Error", "Saved").
+
+- **Our fonts and sizes:** headings in Georgia, a serif, like the spines and title pages of library books; it is on almost every computer and phone, so nothing extra has to load, and a phone without it shows its own serif. Body text stays in Hanken Grotesk, a plain sans-serif that reads well on small screens, at about 17 px.
+- **Why these colours and fonts fit our users:** students reserve a seat on their phone, often in a bright study hall or on the way there. Every text pair is far above 4.5:1, so the site stays readable there. The warm paper and the serif headings say "library" at a glance; the brick colour ties the site to Ghent.
 
 ## Layout at phone and laptop width
 
@@ -67,4 +75,5 @@ Why our site looks and behaves the way it does, so whoever changes the design la
 ## What makes it our own
 
 - **What differs from the starter:** our own words everywhere (StudyspotGent, study rooms, seats), our own content model with campuses and facilities, and pages for each campus and facility.
-- **What we kept from the starter, and why it fits our users:** the colours, the font and the form layout, because they already pass the contrast checks and work well on a phone. Our own palette, fonts and images follow in the final step, led by Léonie.
+- **Our own look:** our own palette (ink on warm paper, brick as the signature colour), serif headings and an open book as the logo instead of the starter's bicycle.
+- **What we kept from the starter, and why it fits our users:** the body font, the spacing and the form layout, because they work well on a phone and pass the accessibility checks.
