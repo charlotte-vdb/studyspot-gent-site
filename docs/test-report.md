@@ -1,6 +1,6 @@
 # Test report
 
-Written by: Team 25 (Charlotte; Joachim leads research and testing for round 2)
+Written by: Team 25 (Charlotte; Joachim leads research and testing for round 2; Léonie did the release check)
 
 What we learned by watching a person use our site. The report grows in two rounds: round 1 is below; round 2 and the release check follow before the final hand-in.
 
@@ -37,16 +37,27 @@ Bram clicked “Study rooms” on the homepage and landed on the Rozier page. He
 
 The session revealed a navigation problem. It did not establish whether removing the misleading photo in pull request #8 resolved the issue observed in Round 1.
 
-## The release check
+## Release check
 
-- **Device and browser:** Not run yet
-- **What we found with the keyboard only, and at phone width:** Not run yet
-- **Our decision:** Not run yet
+Run on 2 December 2026 on the live site, https://studyspot-gent-site.vercel.app. Léonie had Claude (an AI assistant) run the steps in the browser of the Claude desktop app on her computer, and Léonie checked the Facility list with the keyboard herself.
+
+- **Device and browser:** Léonie's MacBook, the browser built into the Claude desktop app (Chromium); Léonie's own check in Chrome
+- **Network:** the campus Wi-Fi
+
+| Test | Task | Result | What went wrong |
+| --- | --- | --- | --- |
+| Keyboard only | Reserve a seat in Tweekerken | Done | Nothing blocked it. The focus was visible on every link, time slot, field and button; on the dark "Book this slot" button the focus ring is thin and light, so it is harder to see. |
+| Keyboard only | Find a room with the Silent zone filter | Done | Silent zone can be chosen in the Facility list with the keyboard, with a clear focus ring. After Tab to "Show rooms" and Enter, the list showed "Study rooms with Silent zone: 2". |
+| 390 px wide | Reserve a seat in Tweekerken | Done | No sideways scrolling and all text readable. On a phone the form comes after 18 time slots, so it is a long scroll. |
+| 390 px wide | Find a room with the Silent zone filter | Done | No sideways scrolling. Large empty spaces between the title, the filter and the results, and "Wi-Fi" breaks over two lines. |
+
+- **What we did not test:** no screen reader, no real phone (only a 390 px view), no iPhone or Safari, no Firefox.
+- **Our decision:** the site is ready to release. We note the thin focus ring on the dark button and the empty space on /rooms for a later fix.
 
 ## Not tested yet
 
 | Not tested | What could go wrong because of it |
 | --- | --- |
-| Reserving on a phone | Most students reserve on a phone; at 390 px a field or button could be hard to reach |
-| The keyboard only and a screen reader | A student who cannot use a mouse may not reach the time slots or hear that a slot is full |
-| Finding a room by its facility (task 2) | The filter on /rooms is built in the final step; until then a student has to go through a room's page |
+| Reserving on a real phone | We only checked a 390 px view on a laptop; on a real phone the keyboard can cover a field or button |
+| A screen reader | A blind student may not hear which time slot is chosen or that a slot is full |
+| Safari and an iPhone | Safari can show the Facility list and the focus ring differently from Chrome |
