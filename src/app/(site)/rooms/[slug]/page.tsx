@@ -83,8 +83,13 @@ export default async function ClinicPage({ params }: Props) {
   const allFull = slots.length > 0 && slots.every((slot) => slot.placesLeft === 0)
 
   const picture = (await payload.find({ collection: 'media', where: { filename: { contains: CLINIC_IMAGE } }, limit: 1 })).docs[0]
-  // The place, from the Site facts global (src/globals/SiteFacts.ts).
+  // The place: the address of the room's own campus, so a student knows where to go. Only a room
+  // without a campus falls back to the site's general place, from the Site facts global.
   const facts = await payload.findGlobal({ slug: 'site-facts', depth: 0 })
+  const place =
+    typeof clinic.library === 'object' && clinic.library?.address
+      ? `${clinic.library.name}, ${clinic.library.address}`
+      : facts.place
 
   // The optional members' area (src/lib/membersArea.ts): who is logged in, so the form can say that
   // this booking will be saved to their account and fill in their name and e-mail address. While the
@@ -121,10 +126,10 @@ export default async function ClinicPage({ params }: Props) {
                 </dd>
               </>
             )}
-            {facts.place && (
+            {place && (
               <>
                 <dt className="text-ink-soft">Place</dt>
-                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{facts.place}</dd>
+                <dd className="min-w-0 font-semibold [overflow-wrap:anywhere]">{place}</dd>
               </>
             )}
           </dl>
