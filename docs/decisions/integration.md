@@ -74,7 +74,6 @@ laptop: the map shows the marker on the library.
 - **What we installed, and where its settings are:** We added an OpenStreetMap embed to `/contact`. The map settings are in the embed URL on that page. No account or API key is needed.
 - **How we checked that it does what we expected:** On 2 December 2026, I opened `/contact` on the live site and confirmed that the map loaded. I clicked “Open the map on its own page” and confirmed that the map opened on a separate page.
 - **Who took part in the decision:** Joachim.
-
 ## Why
 
 <table width="100%"><tr></tr><tr><td>
