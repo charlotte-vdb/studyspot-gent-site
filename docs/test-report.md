@@ -29,7 +29,13 @@ The student completed the reservation without help.
 - **What we changed:** the home page, the study rooms list and every room page no longer show the bicycle-tools photo. They show no photo until we upload one of a study room under the name studyspot-photo.
 - **Pull request:** #8
 
-**Retest:** planned before the final hand-in, with a second person and the same task.
+## Round 2
+
+On 2 December 2026, Bram, a student outside the project team, tested the live site at the Waregem library using Google Chrome on an HP laptop. The task was to book a study spot at Tweekerken for the following week.
+
+Bram clicked “Study rooms” on the homepage and landed on the Rozier page. He had trouble finding Tweekerken and ended up booking a spot at Rozier for Thursday, 3 December. He completed the booking without help, but the location and date did not match the task.
+
+The session revealed a navigation problem. It did not establish whether removing the misleading photo in pull request #8 resolved the issue observed in Round 1.
 
 ## The release check
 
