@@ -22,7 +22,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-page gap-block px-gutter py-12 sm:grid-cols-[2fr_1fr]">
         <div className="grid content-start gap-2">
           <p className="font-heading text-xl font-black">{SITE_NAME}</p>
-          <p className="max-w-[32ch] text-ink-soft">Study seats in Ghent libraries, reserved per time slot.</p>
+          <p className="max-w-[32ch] text-ink-soft">Reserve a study seat in Ghent per time slot. Free, and no account needed.</p>
         </div>
         <nav aria-label="Footer" className="grid content-start gap-2">
           <h2 className="text-sm font-bold tracking-[0.08em] uppercase">More</h2>
