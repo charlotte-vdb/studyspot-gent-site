@@ -37,7 +37,9 @@ export default async function HomePage() {
         text={home?.intro}
         image={imageFrom(picture)}
         actions={
-          <ButtonLink href={clinic ? `/rooms/${clinic.slug}` : '/rooms'} size="lg">
+          /* The main button goes to the list of all study rooms, as its label says. (It went to one room's
+              page before, and in our second test a student who wanted Tweekerken landed on Rozier.) */
+          <ButtonLink href="/rooms" size="lg">
             Study rooms
           </ButtonLink>
         }
