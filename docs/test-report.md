@@ -28,6 +28,7 @@ The student completed the reservation without help.
 - **Fixed or not fixed:** fixed, because it was the only problem we saw and it can make a student leave the site.
 - **What we changed:** the home page, the study rooms list and every room page no longer show the bicycle-tools photo. They show no photo until we upload one of a study room under the name studyspot-photo.
 - **Pull request:** #8
+- **Retest:** On 3 December 2026, a new participant was asked to book a study spot at Tweekerken for the following week. On the homepage, he clicked “Book a time slot” in the Rozier section and booked a spot at Rozier. The booking went through, but the participant did not book at Tweekerken.
 
 ## Round 2
 
@@ -36,6 +37,7 @@ On 2 December 2026, Bram, a student outside the project team, tested the live si
 Bram clicked “Study rooms” on the homepage and landed on the Rozier page. He had trouble finding Tweekerken and ended up booking a spot at Rozier for Thursday, 3 December. He completed the booking without help, but the location and date did not match the task.
 
 The session revealed a navigation problem. It did not establish whether removing the misleading photo in pull request #8 resolved the issue observed in Round 1.
+- **What we changed:** The “Study rooms” button on the homepage now opens the list of all study rooms (pull request #33).
 
 ## The release check
 
