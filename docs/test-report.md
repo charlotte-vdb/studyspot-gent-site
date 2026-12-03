@@ -37,7 +37,7 @@ Bram clicked “Study rooms” on the homepage and landed on the Rozier page. He
 
 The session revealed a navigation problem. It did not establish whether removing the misleading photo in pull request #8 resolved the issue observed in Round 1.
 
-## Release check
+## The release check
 
 Run on 2 December 2026 on the live site, https://studyspot-gent-site.vercel.app. Léonie had Claude (an AI assistant) run the steps in the browser of the Claude desktop app on her computer, and Léonie checked the Facility list with the keyboard herself.
 
