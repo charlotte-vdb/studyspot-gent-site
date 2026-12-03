@@ -6,8 +6,14 @@ Why our site looks and behaves the way it does, so whoever changes the design la
 
 ## Sketches
 
-- **Our sketches:** none on paper yet. For hand-in 2 we built on the starter's layout; Léonie sketches the home page and a room page at phone and laptop width before the final hand-in, and they are added here.
-- **What we changed between them:** compared with the starter, a room's page now shows its campus, its opening hours and its facilities in "At a glance" and under the room's description, so a student sees where the room is and what it offers before choosing a time.
+- **Our sketches:** Léonie sketched the home page and a room page (Tweekerken) on paper on 2 December 2026, each at phone and laptop width, all four on one sheet, with notes on the colours (yellow, blue, the brick frame).
+
+  ![Four paper sketches: the home page and a room page, each at laptop width on the left and phone width on the right](sketches.jpg)
+
+  On the phone, the menu sits under the logo over two lines and every block comes under the one before it. On the laptop, the menu sits next to the logo, and on a room page "At a glance" moves to a column on the right of "About the room" and "Facilities".
+  
+- **What we learned from the sketches:** on the phone sketch of a room page, "At a glance" and the room's text already fill the screen before the reservation form starts. On the live site a student then scrolls past 18 time slots to reach the name and e-mail fields. A better way is to choose a day first and show only that day's time slots. We have not built this yet; it is on our list for after the final hand-in.
+- **What we changed compared with the starter:** a room's page now shows its campus, its opening hours and its facilities in "At a glance" and under the room's description, so a student sees where the room is and what it offers before choosing a time.
 
 ## Palette and type
 
@@ -40,6 +46,8 @@ Our own palette, chosen on 2 December 2026 to replace the starter's: dark ink on
 | #1f2433 (ink) | #f2c2b0 (light brick) | 9.66:1 | The same formula |
 | #1f2433 (ink) | #f7dfa6 (warm yellow) | 11.82:1 | The same formula |
 | #4b5163 (ink-soft) | #f7dfa6 (warm yellow) | 6.05:1 | The same formula |
+
+Léonie checked the new palette on 2 December 2026 on the live site, at phone and laptop width, and agrees with it: the warm paper and brick colour fit a library in Ghent, and the text stays easy to read.
 
 The focus ring (#1f4e79) has 8.11:1 against the page, well above the 3:1 that a non-text mark needs. The bright accents are never the colour of running text: text on them stays ink. A state is never shown by colour alone; there is always a word too ("Error", "Saved").
 
