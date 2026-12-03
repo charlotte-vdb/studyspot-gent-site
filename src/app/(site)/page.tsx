@@ -17,8 +17,10 @@ export const dynamic = 'force-dynamic'
 
 // The home page's picture, from the media library. To use another one, upload it in /admin and put
 // its file name here.
-// No photo until we have one of a study room: the starter's bicycle-tools photo misled our test user.
-const HOME_IMAGE = 'studyspot-photo'
+// A photo of a Ghent University building, so students see at once that the site is about studying in
+// Ghent. Only the home page uses it: the room pages show no photo until we have one of each room,
+// because the starter's bicycle-tools photo misled our first test user.
+const HOME_IMAGE = 'home-ugent'
 
 export default async function HomePage() {
   const payload = await getPayload({ config })
